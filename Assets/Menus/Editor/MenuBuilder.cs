@@ -18,9 +18,9 @@ namespace SpaceShooterMenus.EditorTools
 {
     /// <summary>
     /// Builds the "Neon Arcade" menus into the project:
-    ///  - Assets/Scenes/MainMenu.unity  (Play / How to Play / Quit)
-    ///  - Assets/Menus/Prefabs/Game Menus.prefab (pause menu, Victory screen, Game Over screen)
-    ///    and one instance of it in SampleScene
+    ///  - Assets/Scenes/MainMenu.unity  (Play / How to Play / Settings / Credits / Quit, high score)
+    ///  - Assets/Menus/Prefabs/Game Menus.prefab (wave banner, pause menu, Victory screen, Game Over screen)
+    ///    and one instance of it in SampleScene (added only once; later runs update the prefab only)
     ///  - Build Settings: MainMenu first, then SampleScene.
     /// Menu: Space Shooter / Build Menus. Safe to run again (it rebuilds its own objects only).
     /// Layout numbers are the design's pixels on a 1280 x 720 frame.
@@ -49,6 +49,9 @@ namespace SpaceShooterMenus.EditorTools
         static readonly Color BlushMuted = Hex("C9A3B8");
         static readonly Color DarkOnPink = Hex("1A0412");
 
+        // ---------------------------------------------------------------- credits
+        static readonly string[] TeamNames = { "GAGANA DINUJAYA", "DAKSH PATEL", "JUHO JUSSILA", "JIGNESH TATMIYA" };
+
         // ---------------------------------------------------------------- assets
         static TMP_FontAsset orb600, orb800, orb900, raj600, raj700;
         static Material glowCyanTitle, glowCyanPaused, glowPinkTitle;
@@ -75,7 +78,7 @@ namespace SpaceShooterMenus.EditorTools
                 LoadAssets();
                 EditorUtility.DisplayProgressBar("Space Shooter Menus", "Main menu scene", 0.4f);
                 BuildMainMenuScene();
-                EditorUtility.DisplayProgressBar("Space Shooter Menus", "Pause / Victory / Game Over in SampleScene", 0.7f);
+                EditorUtility.DisplayProgressBar("Space Shooter Menus", "Wave banner / Pause / Victory / Game Over", 0.7f);
                 BuildGameMenus();
                 SetBuildScenes();
                 AssetDatabase.SaveAssets();
@@ -86,7 +89,7 @@ namespace SpaceShooterMenus.EditorTools
             }
 
             EditorSceneManager.OpenScene(MainMenuScenePath, OpenSceneMode.Single);
-            Debug.Log("[Space Shooter Menus] Built " + MainMenuScenePath + " and " + GameMenusPrefabPath + " (added to " + GameScenePath + ").");
+            Debug.Log("[Space Shooter Menus] Built " + MainMenuScenePath + " and " + GameMenusPrefabPath + " (used in " + GameScenePath + ").");
         }
 
         // ================================================================ assets
@@ -227,15 +230,23 @@ namespace SpaceShooterMenus.EditorTools
             RectTransform f = Frame(mainPanel);
 
             // game name
-            Txt(f, "Title", "SPACE SHOOTER", orb900, 88, Ice, 0.05f, TextAlignmentOptions.Center, 0, 140, 1280, 96, glowCyanTitle);
+            Txt(f, "Title", "SPACE SHOOTER", orb900, 88, Ice, 0.05f, TextAlignmentOptions.Center, 0, 128, 1280, 96, glowCyanTitle);
 
-            NeonButton play = MakeButton(f, "PLAY", 460, 307, 360, 62, CyanStyle(26, 24, 0.24f, Hex("070A1A", 0.6f)));
-            NeonButton how = MakeButton(f, "HOW TO PLAY", 460, 385, 360, 62, CyanStyle(26, 24, 0.24f, Hex("070A1A", 0.6f)));
-            NeonButton quit = MakeButton(f, "QUIT", 460, 463, 360, 62, CyanStyle(26, 24, 0.24f, Hex("070A1A", 0.6f)));
+            ButtonStyle menuStyle = CyanStyle(24, 22, 0.24f, Hex("070A1A", 0.6f));
+            NeonButton play = MakeButton(f, "PLAY", 460, 262, 360, 52, menuStyle);
+            NeonButton how = MakeButton(f, "HOW TO PLAY", 460, 324, 360, 52, menuStyle);
+            NeonButton settings = MakeButton(f, "SETTINGS", 460, 386, 360, 52, menuStyle);
+            NeonButton credits = MakeButton(f, "CREDITS", 460, 448, 360, 52, menuStyle);
+            NeonButton quit = MakeButton(f, "QUIT", 460, 510, 360, 52, menuStyle);
             OnClick(play, controller.Play);
             OnClick(how, controller.OpenHowToPlay);
+            OnClick(settings, controller.OpenSettings);
+            OnClick(credits, controller.OpenCredits);
             OnClick(quit, controller.Quit);
             mainPanel.gameObject.AddComponent<SelectOnEnable>().firstSelected = play.gameObject;
+
+            // best score, saved on this computer
+            TextMeshProUGUI highScore = Txt(f, "High Score", "HIGH SCORE  000000", raj700, 22, Cyan, 0.3f, TextAlignmentOptions.Center, 0, 588, 1280, 30);
 
             // controls row
             KeyHint(f, "WASD", "MOVE", 409, 661, 72);
@@ -259,31 +270,144 @@ namespace SpaceShooterMenus.EditorTools
             howPanel.gameObject.AddComponent<SelectOnEnable>().firstSelected = back.gameObject;
             howPanel.gameObject.SetActive(false);
 
+            // ---- settings panel: sound volume, fullscreen, reset high score
+            RectTransform setPanel = Stretch(NewRect("Settings Panel", canvas));
+            Img(setPanel, "Dim", null, Hex("040610", 0.74f), false).raycastTarget = true;
+            RectTransform sf = Frame(setPanel);
+            Dialog(sf, 370, 120, 540, 480, Hex("0A0E22", 0.94f), Hex("22D3EE", 0.45f), Hex("22D3EE", 0.18f));
+            Txt(sf, "Title", "SETTINGS", orb800, 38, Ice, 0.12f, TextAlignmentOptions.Center, 370, 156, 540, 52, glowCyanPaused);
+            Txt(sf, "Volume Label", "SOUND VOLUME", raj600, 20, Muted, 0.2f, TextAlignmentOptions.Left, 420, 228, 300, 30);
+            TextMeshProUGUI volumeValue = Txt(sf, "Volume Value", "100%", raj700, 20, Ice, 0.1f, TextAlignmentOptions.Right, 760, 228, 100, 30);
+            Slider volume = MakeSlider(sf, "Volume Slider", 420, 264, 440, 28);
+            NeonButton fullscreen = MakeButton(sf, "FULLSCREEN: ON", 460, 324, 360, 52, CyanStyle(22, 20, 0.2f, Color.clear));
+            NeonButton resetBest = MakeButton(sf, "RESET HIGH SCORE", 460, 388, 360, 52, CyanStyle(22, 20, 0.2f, Color.clear));
+            NeonButton settingsBack = MakeButton(sf, "BACK", 460, 494, 360, 58, CyanStyle(24, 22, 0.22f, Color.clear));
+            var settingsScript = setPanel.gameObject.AddComponent<SettingsPanel>();
+            settingsScript.volumeSlider = volume;
+            settingsScript.volumeValue = volumeValue;
+            settingsScript.fullscreenLabel = fullscreen.label;
+            settingsScript.resetLabel = resetBest.label;
+            OnClick(fullscreen, settingsScript.ToggleFullscreen);
+            OnClick(resetBest, settingsScript.ResetHighScore);
+            OnClick(settingsBack, controller.CloseSettings);
+            setPanel.gameObject.AddComponent<SelectOnEnable>().firstSelected = volume.gameObject;
+            setPanel.gameObject.SetActive(false);
+
+            // ---- credits panel
+            RectTransform creditsPanel = Stretch(NewRect("Credits Panel", canvas));
+            Img(creditsPanel, "Dim", null, Hex("040610", 0.74f), false).raycastTarget = true;
+            RectTransform cf = Frame(creditsPanel);
+            Dialog(cf, 370, 120, 540, 480, Hex("0A0E22", 0.94f), Hex("22D3EE", 0.45f), Hex("22D3EE", 0.18f));
+            Txt(cf, "Title", "CREDITS", orb800, 38, Ice, 0.12f, TextAlignmentOptions.Center, 370, 156, 540, 52, glowCyanPaused);
+            Txt(cf, "Made By", "A GROUP PROJECT BY", raj700, 18, Cyan, 0.35f, TextAlignmentOptions.Center, 370, 224, 540, 26);
+            for (int i = 0; i < TeamNames.Length; i++)
+                Txt(cf, "Name " + (i + 1), TeamNames[i], orb600, 24, Ice, 0.08f, TextAlignmentOptions.Center, 370, 260 + i * 38, 540, 32);
+            var info = Txt(cf, "Info", "Made with Unity 6\nFonts: Orbitron and Rajdhani (SIL Open Font License)",
+                raj600, 15, Muted, 0.04f, TextAlignmentOptions.Center, 370, 418, 540, 44);
+            info.lineSpacing = 2f;
+            NeonButton creditsBack = MakeButton(cf, "BACK", 460, 494, 360, 58, CyanStyle(24, 22, 0.22f, Color.clear));
+            OnClick(creditsBack, controller.CloseCredits);
+            creditsPanel.gameObject.AddComponent<SelectOnEnable>().firstSelected = creditsBack.gameObject;
+            creditsPanel.gameObject.SetActive(false);
+
             controller.mainPanel = mainPanel.gameObject;
             controller.howToPlayPanel = howPanel.gameObject;
+            controller.settingsPanel = setPanel.gameObject;
+            controller.creditsPanel = creditsPanel.gameObject;
+            controller.highScoreText = highScore;
             controller.gameScene = Path.GetFileNameWithoutExtension(GameScenePath);
             EditorUtility.SetDirty(controller);
 
             EditorSceneManager.SaveScene(scene, MainMenuScenePath);
         }
 
-        // ================================================================ SampleScene: pause / victory / game over
+        // ================================================================ SampleScene: pause / victory / game over / wave banner
         static void BuildGameMenus()
         {
             Scene scene = EditorSceneManager.OpenScene(GameScenePath, OpenSceneMode.Single);
-
-            // remove what an earlier run of this builder made (nothing else in the scene is touched)
-            foreach (GameObject rootGo in scene.GetRootGameObjects())
-                if (rootGo.name == GameMenusName) Object.DestroyImmediate(rootGo);
+            bool sceneChanged = false;
 
             // the scene already has an EventSystem; only add one if it's missing
-            if (Object.FindFirstObjectByType<EventSystem>(FindObjectsInactive.Include) == null) CreateEventSystem();
+            if (Object.FindFirstObjectByType<EventSystem>(FindObjectsInactive.Include) == null)
+            {
+                CreateEventSystem();
+                sceneChanged = true;
+            }
 
-            RectTransform canvas = CreateCanvas(GameMenusName, 20);
-            var flow = canvas.gameObject.AddComponent<GameFlow>();
-            var pause = canvas.gameObject.AddComponent<PauseMenuController>();
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(GameMenusPrefabPath) != null)
+            {
+                // Update the prefab in place: its root object stays the same and only the children are rebuilt,
+                // so the instance in SampleScene (the team's scene) doesn't change.
+                GameObject root = PrefabUtility.LoadPrefabContents(GameMenusPrefabPath);
+                try
+                {
+                    for (int i = root.transform.childCount - 1; i >= 0; i--)
+                        Object.DestroyImmediate(root.transform.GetChild(i).gameObject);
+                    GameFlow flow = root.GetComponent<GameFlow>();
+                    if (flow == null) flow = root.AddComponent<GameFlow>();
+                    PauseMenuController pause = root.GetComponent<PauseMenuController>();
+                    if (pause == null) pause = root.AddComponent<PauseMenuController>();
+                    FillGameMenus((RectTransform)root.transform, flow, pause);
+                    PrefabUtility.SaveAsPrefabAsset(root, GameMenusPrefabPath);
+                }
+                finally
+                {
+                    PrefabUtility.UnloadPrefabContents(root);
+                }
+
+                GameObject prefabAsset = AssetDatabase.LoadAssetAtPath<GameObject>(GameMenusPrefabPath);
+                if (!HasInstance(scene, prefabAsset))
+                {
+                    PrefabUtility.InstantiatePrefab(prefabAsset, scene);
+                    sceneChanged = true;
+                }
+            }
+            else
+            {
+                // first run: build it in the scene and save it as a prefab
+                foreach (GameObject rootGo in scene.GetRootGameObjects())
+                    if (rootGo.name == GameMenusName) Object.DestroyImmediate(rootGo);
+
+                RectTransform canvas = CreateCanvas(GameMenusName, 20);
+                var flow = canvas.gameObject.AddComponent<GameFlow>();
+                var pause = canvas.gameObject.AddComponent<PauseMenuController>();
+                FillGameMenus(canvas, flow, pause);
+
+                if (!AssetDatabase.IsValidFolder(PrefabDir)) AssetDatabase.CreateFolder(Root, "Prefabs");
+                PrefabUtility.SaveAsPrefabAssetAndConnect(canvas.gameObject, GameMenusPrefabPath, InteractionMode.AutomatedAction);
+                sceneChanged = true;
+            }
+
+            if (sceneChanged)
+            {
+                EditorSceneManager.MarkSceneDirty(scene);
+                EditorSceneManager.SaveScene(scene);
+            }
+        }
+
+        static bool HasInstance(Scene scene, GameObject prefabAsset)
+        {
+            foreach (GameObject go in scene.GetRootGameObjects())
+                if (PrefabUtility.GetCorrespondingObjectFromSource(go) == prefabAsset) return true;
+            return false;
+        }
+
+        static void FillGameMenus(RectTransform canvas, GameFlow flow, PauseMenuController pause)
+        {
             flow.mainMenuScene = "MainMenu";
             pause.mainMenuScene = "MainMenu";
+
+            // ---- wave banner (drawn under the panels)
+            RectTransform bannerRoot = Stretch(NewRect("Wave Banner", canvas));
+            var group = bannerRoot.gameObject.AddComponent<CanvasGroup>();
+            group.alpha = 0f;
+            group.interactable = false;
+            group.blocksRaycasts = false;
+            RectTransform bf = Frame(bannerRoot);
+            var banner = bannerRoot.gameObject.AddComponent<WaveBanner>();
+            banner.group = group;
+            banner.title = Txt(bf, "Title", "WAVE 1", orb900, 64, Ice, 0.1f, TextAlignmentOptions.Center, 0, 228, 1280, 72, glowCyanTitle);
+            banner.subtitle = Txt(bf, "Subtitle", "DESTROY EVERY ENEMY", raj700, 20, Cyan, 0.4f, TextAlignmentOptions.Center, 0, 304, 1280, 28);
 
             // ---- pause
             RectTransform pausePanel = Stretch(NewRect("Pause Panel", canvas));
@@ -318,8 +442,9 @@ namespace SpaceShooterMenus.EditorTools
             winEnd.scoreValue = StatTile(wf, "SCORE", "000300", 310, 296, 209, Hex("0A0E22", 0.8f), Hex("22D3EE", 0.35f), Muted, Ice);
             winEnd.timeValue = StatTile(wf, "TIME", "01:24", 535, 296, 209, Hex("0A0E22", 0.8f), Hex("22D3EE", 0.35f), Muted, Ice);
             winEnd.heartsValue = StatTile(wf, "HEARTS LEFT", "3/4", 761, 296, 209, Hex("0A0E22", 0.8f), Hex("22D3EE", 0.35f), Muted, Ice);
-            NeonButton again = MakeButton(wf, "PLAY AGAIN", 372, 449, 260, 60, CyanStyle(24, 22, 0.22f, Hex("070A1A", 0.6f)));
-            NeonButton winMenu = MakeButton(wf, "MAIN MENU", 648, 449, 260, 60, CyanStyle(24, 22, 0.22f, Hex("070A1A", 0.6f)));
+            winEnd.bestLabel = Txt(wf, "Best", "BEST  000300", raj700, 20, Muted, 0.3f, TextAlignmentOptions.Center, 0, 414, 1280, 28);
+            NeonButton again = MakeButton(wf, "PLAY AGAIN", 372, 458, 260, 60, CyanStyle(24, 22, 0.22f, Hex("070A1A", 0.6f)));
+            NeonButton winMenu = MakeButton(wf, "MAIN MENU", 648, 458, 260, 60, CyanStyle(24, 22, 0.22f, Hex("070A1A", 0.6f)));
             OnClick(again, winEnd.PlayAgain);
             OnClick(winMenu, winEnd.MainMenu);
             winPanel.gameObject.AddComponent<SelectOnEnable>().firstSelected = again.gameObject;
@@ -334,13 +459,15 @@ namespace SpaceShooterMenus.EditorTools
             var loseEnd = losePanel.gameObject.AddComponent<EndGamePanel>();
             loseEnd.scoreValue = StatTile(lf, "SCORE", "000200", 410, 304, 222, Hex("1A0816", 0.85f), Hex("F0479B", 0.4f), BlushMuted, Blush);
             loseEnd.timeValue = StatTile(lf, "SURVIVED", "00:47", 648, 304, 222, Hex("1A0816", 0.85f), Hex("F0479B", 0.4f), BlushMuted, Blush);
+            loseEnd.bestLabel = Txt(lf, "Best", "BEST  000300", raj700, 20, BlushMuted, 0.3f, TextAlignmentOptions.Center, 0, 422, 1280, 28);
+            loseEnd.bestColor = BlushMuted;
             var pinkStyle = new ButtonStyle
             {
                 accent = Pink, idleBorder = Hex("F0479B", 0.6f), idleFill = Color.clear, idleText = Blush, activeText = DarkOnPink,
                 activeSize = 24, idleSize = 22, spacing = 0.22f, glow = Hex("F0479B", 0.45f),
             };
-            NeonButton retry = MakeButton(lf, "RETRY", 372, 457, 260, 60, pinkStyle);
-            NeonButton loseMenu = MakeButton(lf, "MAIN MENU", 648, 457, 260, 60, pinkStyle);
+            NeonButton retry = MakeButton(lf, "RETRY", 372, 466, 260, 60, pinkStyle);
+            NeonButton loseMenu = MakeButton(lf, "MAIN MENU", 648, 466, 260, 60, pinkStyle);
             OnClick(retry, loseEnd.PlayAgain);
             OnClick(loseMenu, loseEnd.MainMenu);
             losePanel.gameObject.AddComponent<SelectOnEnable>().firstSelected = retry.gameObject;
@@ -348,14 +475,6 @@ namespace SpaceShooterMenus.EditorTools
 
             flow.winPanel = winPanel.gameObject;
             flow.losePanel = losePanel.gameObject;
-
-            // Save it all as one prefab, so the scene only gets a single prefab instance
-            // (keeps SampleScene changes small for the rest of the team).
-            if (!AssetDatabase.IsValidFolder(PrefabDir)) AssetDatabase.CreateFolder(Root, "Prefabs");
-            PrefabUtility.SaveAsPrefabAssetAndConnect(canvas.gameObject, GameMenusPrefabPath, InteractionMode.AutomatedAction);
-
-            EditorSceneManager.MarkSceneDirty(scene);
-            EditorSceneManager.SaveScene(scene);
         }
 
         static void SetBuildScenes()
@@ -421,6 +540,72 @@ namespace SpaceShooterMenus.EditorTools
             nb.activeSize = st.activeSize;
             nb.Apply(false);
             return nb;
+        }
+
+        /// <summary>Neon slider: dark track with a cyan fill and a small handle (turns cyan when selected).</summary>
+        static Slider MakeSlider(RectTransform parent, string name, float x, float y, float w, float h)
+        {
+            RectTransform r = Place(NewRect(name, parent), x, y, w, h);
+            var slider = r.gameObject.AddComponent<Slider>();
+
+            RectTransform track = NewRect("Background", r);
+            track.anchorMin = new Vector2(0f, 0.25f);
+            track.anchorMax = new Vector2(1f, 0.75f);
+            track.offsetMin = Vector2.zero;
+            track.offsetMax = Vector2.zero;
+            Img(track, "Fill", rr4Fill, Hex("070A1A", 0.8f), true).raycastTarget = true; // lets the mouse click anywhere on the bar
+            Img(track, "Border", rr4Line2, Hex("22D3EE", 0.55f), true);
+
+            RectTransform fillArea = NewRect("Fill Area", r);
+            fillArea.anchorMin = new Vector2(0f, 0.25f);
+            fillArea.anchorMax = new Vector2(1f, 0.75f);
+            fillArea.offsetMin = new Vector2(4f, 3f);
+            fillArea.offsetMax = new Vector2(-4f, -3f);
+            RectTransform fillRect = NewRect("Fill", fillArea);
+            fillRect.anchorMin = Vector2.zero;
+            fillRect.anchorMax = new Vector2(1f, 1f);
+            fillRect.offsetMin = Vector2.zero;
+            fillRect.offsetMax = Vector2.zero;
+            var fill = fillRect.gameObject.AddComponent<Image>();
+            fill.sprite = rr4Fill;
+            fill.type = Image.Type.Sliced;
+            fill.pixelsPerUnitMultiplier = 4f;
+            fill.color = Cyan;
+            fill.raycastTarget = false;
+
+            RectTransform handleArea = NewRect("Handle Slide Area", r);
+            handleArea.anchorMin = Vector2.zero;
+            handleArea.anchorMax = Vector2.one;
+            handleArea.offsetMin = new Vector2(10f, 0f);
+            handleArea.offsetMax = new Vector2(-10f, 0f);
+            RectTransform handleRect = NewRect("Handle", handleArea);
+            handleRect.anchorMin = new Vector2(0f, 0f);
+            handleRect.anchorMax = new Vector2(0f, 1f);
+            handleRect.sizeDelta = new Vector2(20f, 0f);
+            var handle = handleRect.gameObject.AddComponent<Image>();
+            handle.sprite = rr4Fill;
+            handle.type = Image.Type.Sliced;
+            handle.pixelsPerUnitMultiplier = 2f;
+            handle.color = Color.white;
+
+            slider.fillRect = fillRect;
+            slider.handleRect = handleRect;
+            slider.targetGraphic = handle;
+            slider.direction = Slider.Direction.LeftToRight;
+            slider.minValue = 0f;
+            slider.maxValue = 100f;
+            slider.wholeNumbers = false; // arrow keys move it in 10% steps
+            slider.value = 100f;
+            slider.transition = Selectable.Transition.ColorTint;
+            ColorBlock colors = slider.colors;
+            colors.normalColor = IceSoft;
+            colors.highlightedColor = Cyan;
+            colors.selectedColor = Cyan;
+            colors.pressedColor = Cyan;
+            colors.colorMultiplier = 1f;
+            colors.fadeDuration = 0.05f;
+            slider.colors = colors;
+            return slider;
         }
 
         static void OnClick(NeonButton b, UnityAction action)

@@ -7,7 +7,8 @@ namespace SpaceShooterMenus
 {
     /// <summary>
     /// Victory / Game Over screen. GameFlow turns this panel on at the end of the game;
-    /// it then fills in the stats: score (read from the team's UIManager), time played and hearts left.
+    /// it then fills in the stats: score (read from the team's UIManager), time played, hearts left,
+    /// and the high score line ("NEW HIGH SCORE!" or "BEST 000300").
     /// </summary>
     public class EndGamePanel : MonoBehaviour
     {
@@ -15,6 +16,13 @@ namespace SpaceShooterMenus
         public TMP_Text timeValue;
         [Tooltip("Optional. Shows hearts left, e.g. 3/4.")]
         public TMP_Text heartsValue;
+        [Tooltip("Optional. Shows NEW HIGH SCORE! or the best score.")]
+        public TMP_Text bestLabel;
+        public Color newRecordColor = new Color32(0xFF, 0xD2, 0x4A, 0xFF);
+        public Color bestColor = new Color32(0x8E, 0xA0, 0xC8, 0xFF);
+
+        bool submitted;
+        bool isNewRecord;
 
         void OnEnable()
         {
@@ -22,8 +30,20 @@ namespace SpaceShooterMenus
 
             UIManager ui = FindFirstObjectByType<UIManager>(FindObjectsInactive.Include);
 
+            int score = ReadScore(ui);
             if (scoreValue != null)
-                scoreValue.text = ReadScore(ui).ToString("D6");
+                scoreValue.text = HighScore.Format(score);
+
+            if (!submitted)
+            {
+                submitted = true;
+                isNewRecord = HighScore.Submit(score);
+            }
+            if (bestLabel != null)
+            {
+                bestLabel.text = isNewRecord ? "NEW HIGH SCORE!" : "BEST  " + HighScore.Format(HighScore.Best);
+                bestLabel.color = isNewRecord ? newRecordColor : bestColor;
+            }
 
             if (timeValue != null)
             {

@@ -8,7 +8,8 @@ namespace SpaceShooterMenus
     /// <summary>
     /// Watches the game and opens the end screens:
     ///  - Game Over when the player (PlayerController) is gone,
-    ///  - Victory when every enemy (EnemyController) is destroyed (can be switched off).
+    ///  - Victory when every enemy (EnemyController) is destroyed and every EnemySpawner
+    ///    has finished spawning (can be switched off).
     /// After a short delay it freezes the game (Time.timeScale = 0) and hides the HUD while an end screen is showing.
     /// Lives on the "Menus Canvas" in the game scene. Other scripts can also call GameFlow.Instance.EndGame(true/false).
     /// </summary>
@@ -24,7 +25,7 @@ namespace SpaceShooterMenus
         public GameObject hud;
 
         [Header("Rules")]
-        [Tooltip("Show the Victory screen when no enemies are left in the scene.")]
+        [Tooltip("Show the Victory screen when no enemies are left and the enemy spawners are done.")]
         public bool winWhenAllEnemiesDestroyed = true;
 
         [Tooltip("Seconds to wait before the end screen appears, so the last hit can be seen.")]
@@ -82,7 +83,20 @@ namespace SpaceShooterMenus
             sawEnemy |= enemiesLeft;
 
             if (sawPlayer && !playerAlive) EndGame(false);
-            else if (winWhenAllEnemiesDestroyed && sawEnemy && !enemiesLeft) EndGame(true);
+            else if (winWhenAllEnemiesDestroyed && sawEnemy && !enemiesLeft && SpawnersFinished()) EndGame(true);
+        }
+
+        /// <summary>
+        /// False while an EnemySpawner still has enemies to send, so the Victory screen
+        /// waits for the last wave instead of showing between spawns.
+        /// </summary>
+        public static bool SpawnersFinished()
+        {
+            foreach (EnemySpawner spawner in FindObjectsByType<EnemySpawner>(FindObjectsSortMode.None))
+            {
+                if (spawner.isActiveAndEnabled && !spawner.IsSpawningFinished) return false;
+            }
+            return true;
         }
 
         /// <summary>Opens the Victory (true) or Game Over (false) screen.</summary>

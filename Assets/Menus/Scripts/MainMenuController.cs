@@ -1,26 +1,34 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace SpaceShooterMenus
 {
-    /// <summary>Main menu buttons: Play, How to Play, Quit.</summary>
+    /// <summary>Main menu: Play, How to Play, Settings, Credits, Quit, and the high score line.</summary>
     public class MainMenuController : MonoBehaviour
     {
         public string gameScene = "SampleScene";
+
+        [Header("Panels")]
         public GameObject mainPanel;
         public GameObject howToPlayPanel;
+        public GameObject settingsPanel;
+        public GameObject creditsPanel;
+
+        [Header("High score")]
+        public TMP_Text highScoreText;
 
         void Start()
         {
             Time.timeScale = 1f;
-            if (howToPlayPanel != null) howToPlayPanel.SetActive(false);
-            if (mainPanel != null) mainPanel.SetActive(true);
+            ShowMain();
         }
 
         void Update()
         {
-            if (howToPlayPanel != null && howToPlayPanel.activeSelf && Input.GetKeyDown(KeyCode.Escape))
-                CloseHowToPlay();
+            // Esc goes back from any sub-screen to the main buttons
+            if (Input.GetKeyDown(KeyCode.Escape) && (mainPanel == null || !mainPanel.activeSelf))
+                ShowMain();
         }
 
         public void Play()
@@ -29,17 +37,14 @@ namespace SpaceShooterMenus
             SceneManager.LoadScene(gameScene);
         }
 
-        public void OpenHowToPlay()
-        {
-            if (mainPanel != null) mainPanel.SetActive(false);
-            if (howToPlayPanel != null) howToPlayPanel.SetActive(true);
-        }
+        public void OpenHowToPlay() => Show(howToPlayPanel);
+        public void CloseHowToPlay() => ShowMain();
 
-        public void CloseHowToPlay()
-        {
-            if (howToPlayPanel != null) howToPlayPanel.SetActive(false);
-            if (mainPanel != null) mainPanel.SetActive(true);
-        }
+        public void OpenSettings() => Show(settingsPanel);
+        public void CloseSettings() => ShowMain();
+
+        public void OpenCredits() => Show(creditsPanel);
+        public void CloseCredits() => ShowMain();
 
         public void Quit()
         {
@@ -48,6 +53,30 @@ namespace SpaceShooterMenus
 #else
             Application.Quit();
 #endif
+        }
+
+        void ShowMain()
+        {
+            Show(mainPanel);
+            RefreshHighScore();
+        }
+
+        void Show(GameObject panel)
+        {
+            SetActive(mainPanel, panel == mainPanel);
+            SetActive(howToPlayPanel, panel == howToPlayPanel);
+            SetActive(settingsPanel, panel == settingsPanel);
+            SetActive(creditsPanel, panel == creditsPanel);
+        }
+
+        public void RefreshHighScore()
+        {
+            if (highScoreText != null) highScoreText.text = "HIGH SCORE  " + HighScore.Format(HighScore.Best);
+        }
+
+        static void SetActive(GameObject go, bool on)
+        {
+            if (go != null && go.activeSelf != on) go.SetActive(on);
         }
     }
 }

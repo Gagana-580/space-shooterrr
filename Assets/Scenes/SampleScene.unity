@@ -163,6 +163,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: background 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: 8a6eb255e2d994242b36cc1a5a76badd, type: 3}
+      propertyPath: m_SortingOrder
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 8a6eb255e2d994242b36cc1a5a76badd, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.5291593
@@ -393,8 +397,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   moveSpeed: 5
-  minBounds: {x: -20, y: -20}
-  maxBounds: {x: 20, y: 20}
+  minBounds: {x: -2.5, y: -4.7}
+  maxBounds: {x: 2.5, y: 4.3}
   fireballPrefab: {fileID: 5140980727943278902, guid: 6b75b18ebc453fb45a3679e363506202, type: 3}
   firePoint: {fileID: 1845546754}
   fireRate: 0.2
