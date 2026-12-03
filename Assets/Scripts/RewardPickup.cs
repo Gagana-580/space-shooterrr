@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class RewardPickup : MonoBehaviour
@@ -8,14 +7,15 @@ public class RewardPickup : MonoBehaviour
     public float pickupDistance = 0.4f;
 
     [Header("Reward")]
+    // Match these exact names in the Inspector: "Health", "Shield", or "DoubleBullet"
     public string rewardName = "Health";
+    public float abilityDuration = 6f;
 
     private Transform player;
 
     void Start()
     {
-        GameObject playerObject =
-            GameObject.FindGameObjectWithTag("Player");
+        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
 
         if (playerObject != null)
         {
@@ -28,21 +28,27 @@ public class RewardPickup : MonoBehaviour
         if (player == null)
             return;
 
-        // Move toward the player
         transform.position = Vector3.MoveTowards(
             transform.position,
             player.position,
             moveSpeed * Time.deltaTime
         );
 
-        // Check whether the reward reached the player
-        if (Vector2.Distance(
-            transform.position,
-            player.position) <= pickupDistance)
+        if (Vector2.Distance(transform.position, player.position) <= pickupDistance)
         {
-            Debug.Log(rewardName + " collected!");
+            PlayerController playerScript = player.GetComponent<PlayerController>();
 
-            // Visual pickup for now
+            if (playerScript != null)
+            {
+                if (rewardName == "Health")
+                    playerScript.Heal(1);
+                else if (rewardName == "Shield")
+                    playerScript.ActivateShield(abilityDuration);
+                else if (rewardName == "DoubleBullet")
+                    playerScript.ActivateDoubleBullet(abilityDuration);
+            }
+
+            SoundManager.Instance?.PlayItemCollect();
             Destroy(gameObject);
         }
     }

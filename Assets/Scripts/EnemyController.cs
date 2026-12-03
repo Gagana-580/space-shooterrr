@@ -1,9 +1,9 @@
-
 using UnityEngine;
 
 public class EnemyController : MonoBehaviour
 {
     [Header("Enemy Stats")]
+    public bool isBoss = false;
     public int health = 3;
     public int scoreValue = 100;
 
@@ -12,9 +12,6 @@ public class EnemyController : MonoBehaviour
     public Transform firePoint;
     public float fireRate = 1.5f;
     private float nextFireTime;
-
-    [Header("Audio Settings")]
-    public AudioClip hitSound;
 
     private UIManager uiManager;
 
@@ -38,8 +35,7 @@ public class EnemyController : MonoBehaviour
 
         if (enemyFireballPrefab != null && firePoint != null)
         {
-            GameObject player =
-                GameObject.FindGameObjectWithTag("Player");
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
 
             if (player == null)
                 return;
@@ -53,13 +49,14 @@ public class EnemyController : MonoBehaviour
             Vector3 directionToPlayer =
                 (player.transform.position - firePoint.position).normalized;
 
-            Projectile projectileScript =
-                bullet.GetComponent<Projectile>();
+            Projectile projectileScript = bullet.GetComponent<Projectile>();
 
             if (projectileScript != null)
             {
                 projectileScript.direction = directionToPlayer;
             }
+
+            SoundManager.Instance?.PlayEnemyShoot();
         }
     }
 
@@ -67,21 +64,12 @@ public class EnemyController : MonoBehaviour
     {
         if (other.CompareTag("PlayerBullet"))
         {
-            if (hitSound != null)
-            {
-                AudioSource.PlayClipAtPoint(
-                    hitSound,
-                    transform.position
-                );
-            }
-
             Destroy(other.gameObject);
             TakeDamage(1);
         }
         else if (other.CompareTag("Player"))
         {
-            PlayerController player =
-                other.GetComponent<PlayerController>();
+            PlayerController player = other.GetComponent<PlayerController>();
 
             if (player != null)
             {
@@ -99,8 +87,6 @@ public class EnemyController : MonoBehaviour
 
         health -= damageAmount;
 
-        Debug.Log("Enemy took damage! Health: " + health);
-
         if (health <= 0)
         {
             if (uiManager != null)
@@ -110,24 +96,24 @@ public class EnemyController : MonoBehaviour
 
             Die();
         }
+        else
+        {
+            SoundManager.Instance?.PlayEnemyHit();
+        }
     }
 
     void Die()
     {
-        Debug.Log("Enemy died!");
+        if (isBoss)
+            SoundManager.Instance?.PlayBossDestroy();
+        else
+            SoundManager.Instance?.PlayEnemyDestroy();
 
-        EnemyRewardDrop rewardDrop =
-            GetComponent<EnemyRewardDrop>();
+        EnemyRewardDrop rewardDrop = GetComponent<EnemyRewardDrop>();
 
         if (rewardDrop != null)
         {
-            Debug.Log("Reward script found!");
-
             rewardDrop.DropReward();
-        }
-        else
-        {
-            Debug.LogWarning("Reward script NOT found!");
         }
 
         Destroy(gameObject);

@@ -106,4 +106,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RewardPickup
   moveSpeed: 3
   pickupDistance: 0.4
-  rewardName: Double Bullet
+  rewardName: DoubleBullet
+  abilityDuration: 6

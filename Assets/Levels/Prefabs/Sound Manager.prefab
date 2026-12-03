@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3330044210581430270
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4212331341971505866}
+  - component: {fileID: 4167339444262606670}
+  m_Layer: 0
+  m_Name: Sound Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4212331341971505866
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3330044210581430270}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4167339444262606670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3330044210581430270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d05cc96dcf507848bedd24ff2392c5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
+  sfxSource: {fileID: 0}
+  playerShoot: {fileID: 8300000, guid: 844d89eaa7f20fd4491dd575575307f9, type: 3}
+  enemyShoot: {fileID: 8300000, guid: b2990a3f751d90c41beed844f1a8fd78, type: 3}
+  enemyHit: {fileID: 8300000, guid: 0c221979d4b57814183d789f04c06dab, type: 3}
+  enemyDestroy: {fileID: 8300000, guid: 143f0d8044af3bd49bdb2c6f1bc92b51, type: 3}
+  bossDestroy: {fileID: 8300000, guid: 7d5dfc00560c51342a4796f590d6fbcc, type: 3}
+  playerHit: {fileID: 8300000, guid: ad4880816722f2e46b35cf11b1de6889, type: 3}
+  gameOver: {fileID: 8300000, guid: d2ba89e0a901b6c41989f00ad0897bcf, type: 3}
+  itemCollect: {fileID: 8300000, guid: cf72da20d6a4cfa4381782d9ec4897f4, type: 3}
+  permanentUpgrade: {fileID: 8300000, guid: 8ab80d84d52b1044880c20ce0d104a21, type: 3}
+  specialAbilityEnd: {fileID: 8300000, guid: 0dcd8700263d9fd41b5a50c54737204a, type: 3}
+  startMenuPlay: {fileID: 8300000, guid: cf1a90692dafcba47bb2ef6811138402, type: 3}
+  menuHoverSelect: {fileID: 8300000, guid: 320676e38817c0a41a486c83289d2ebd, type: 3}
+  gamePause: {fileID: 8300000, guid: 870ef7774a35cde4982728cd879cf990, type: 3}
+  gameUnpause: {fileID: 8300000, guid: 95db1504ec2597648a03865b2726586d, type: 3}
+  bossWarning: {fileID: 8300000, guid: e8cf2ca88339d26439ea842c00ce9d94, type: 3}

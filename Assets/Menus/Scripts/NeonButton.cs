@@ -37,7 +37,12 @@ namespace SpaceShooterMenus
             Apply(isSelected);
         }
 
-        public void OnSelect(BaseEventData eventData) => Apply(true);
+        public void OnSelect(BaseEventData eventData)
+        {
+            Apply(true);
+            // No hover sound for the button a screen selects by itself when it opens.
+            if (Time.unscaledTime >= SelectOnEnable.QuietUntil) SoundManager.Instance?.PlayMenuSelect();
+        }
 
         public void OnDeselect(BaseEventData eventData) => Apply(false);
 

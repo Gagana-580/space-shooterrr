@@ -43,12 +43,14 @@ namespace SpaceShooterMenus
             Time.timeScale = 0f;
             SetPlayerEnabled(false);
             if (pausePanel != null) pausePanel.SetActive(true);
+            SoundManager.Instance?.PlayPause();
         }
 
         public void Resume()
         {
             Close();
             Time.timeScale = 1f;
+            SoundManager.Instance?.PlayUnpause();
         }
 
         /// <summary>Hides the pause menu without changing Time.timeScale (used when the game ends).</summary>

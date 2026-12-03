@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using SpaceShooterLevels;
 
 namespace SpaceShooterMenus
 {
@@ -34,6 +35,8 @@ namespace SpaceShooterMenus
         public void Play()
         {
             Time.timeScale = 1f;
+            RunProgress.NewRun(); // new mission from Level 1
+            SoundManager.Instance?.PlayStartMenu();
             SceneManager.LoadScene(gameScene);
         }
 

@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -18,36 +17,52 @@ public class PlayerController : MonoBehaviour
     public int maxHealth = 4;
     private int currentHealth;
 
-    [Header("Audio Settings")]
-    public AudioClip shootSound;
-    private AudioSource audioSource;
+    [Header("Special Abilities")]
+    public float doubleBulletOffset = 0.25f;
+    private float shieldTimer = 0f;
+    private float doubleBulletTimer = 0f;
+    private bool isShieldActive = false;
+    private bool isDoubleBulletActive = false;
 
     private UIManager uiManager;
 
     void Start()
     {
         currentHealth = maxHealth;
-
-        // Updated for Unity 6
         uiManager = FindFirstObjectByType<UIManager>();
-
-        // Automatically add an AudioSource if missing
-        audioSource = GetComponent<AudioSource>();
-
-        if (audioSource == null)
-        {
-            audioSource = gameObject.AddComponent<AudioSource>();
-        }
     }
 
     void Update()
     {
         Move();
+        HandleAbilityTimers();
 
-        if (Input.GetKey(KeyCode.Space) &&
-            Time.time >= nextFireTime)
+        if (Input.GetKey(KeyCode.Space) && Time.time >= nextFireTime)
         {
             Shoot();
+        }
+    }
+
+    void HandleAbilityTimers()
+    {
+        if (isShieldActive)
+        {
+            shieldTimer -= Time.deltaTime;
+            if (shieldTimer <= 0f)
+            {
+                isShieldActive = false;
+                SoundManager.Instance?.PlaySpecialAbilityEnd();
+            }
+        }
+
+        if (isDoubleBulletActive)
+        {
+            doubleBulletTimer -= Time.deltaTime;
+            if (doubleBulletTimer <= 0f)
+            {
+                isDoubleBulletActive = false;
+                SoundManager.Instance?.PlaySpecialAbilityEnd();
+            }
         }
     }
 
@@ -56,29 +71,13 @@ public class PlayerController : MonoBehaviour
         float moveX = Input.GetAxisRaw("Horizontal");
         float moveY = Input.GetAxisRaw("Vertical");
 
-        Vector3 movement =
-            new Vector3(moveX, moveY, 0).normalized;
+        Vector3 movement = new Vector3(moveX, moveY, 0).normalized;
+        transform.position += movement * moveSpeed * Time.deltaTime;
 
-        transform.position +=
-            movement * moveSpeed * Time.deltaTime;
+        float clampedX = Mathf.Clamp(transform.position.x, minBounds.x, maxBounds.x);
+        float clampedY = Mathf.Clamp(transform.position.y, minBounds.y, maxBounds.y);
 
-        float clampedX = Mathf.Clamp(
-            transform.position.x,
-            minBounds.x,
-            maxBounds.x
-        );
-
-        float clampedY = Mathf.Clamp(
-            transform.position.y,
-            minBounds.y,
-            maxBounds.y
-        );
-
-        transform.position = new Vector3(
-            clampedX,
-            clampedY,
-            transform.position.z
-        );
+        transform.position = new Vector3(clampedX, clampedY, transform.position.z);
     }
 
     void Shoot()
@@ -87,18 +86,42 @@ public class PlayerController : MonoBehaviour
 
         if (fireballPrefab != null && firePoint != null)
         {
-            Instantiate(
-                fireballPrefab,
-                firePoint.position,
-                Quaternion.identity
-            );
-
-            // Play shooting sound
-            if (shootSound != null)
+            if (isDoubleBulletActive)
             {
-                audioSource.PlayOneShot(shootSound);
+                Vector3 leftPos = firePoint.position + Vector3.left * doubleBulletOffset;
+                Vector3 rightPos = firePoint.position + Vector3.right * doubleBulletOffset;
+                Instantiate(fireballPrefab, leftPos, Quaternion.identity);
+                Instantiate(fireballPrefab, rightPos, Quaternion.identity);
             }
+            else
+            {
+                Instantiate(fireballPrefab, firePoint.position, Quaternion.identity);
+            }
+
+            SoundManager.Instance?.PlayPlayerShoot();
         }
+    }
+
+    // --- Reward Methods ---
+    public void Heal(int amount)
+    {
+        currentHealth = Mathf.Min(currentHealth + amount, maxHealth);
+        if (uiManager != null)
+        {
+            uiManager.UpdateHealthDisplay(currentHealth);
+        }
+    }
+
+    public void ActivateShield(float duration)
+    {
+        isShieldActive = true;
+        shieldTimer = duration;
+    }
+
+    public void ActivateDoubleBullet(float duration)
+    {
+        isDoubleBulletActive = true;
+        doubleBulletTimer = duration;
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -112,7 +135,11 @@ public class PlayerController : MonoBehaviour
 
     public void TakeDamage()
     {
+        if (isShieldActive)
+            return;
+
         currentHealth--;
+        SoundManager.Instance?.PlayPlayerHit();
 
         if (uiManager != null)
         {
@@ -127,6 +154,7 @@ public class PlayerController : MonoBehaviour
 
     void Die()
     {
+        SoundManager.Instance?.PlayGameOver();
         Destroy(gameObject);
 
         if (uiManager != null)

@@ -1,0 +1,429 @@
+fileFormatVersion: 2
+guid: f375d9810d5d6484db686ba0703870bf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -755180006964112183
+    second: enemy 1 spritesheet_0
+  - first:
+      213: -9100352990467336303
+    second: enemy 1 spritesheet_1
+  - first:
+      213: 1207654720563332892
+    second: enemy 1 spritesheet_2
+  - first:
+      213: -961083864057165183
+    second: enemy 1 spritesheet_3
+  - first:
+      213: -4629622684299786336
+    second: enemy 1 spritesheet_4
+  - first:
+      213: -6555959712441471139
+    second: enemy 1 spritesheet_5
+  - first:
+      213: 7465898057260757398
+    second: enemy 1 spritesheet_6
+  - first:
+      213: -4802844862767667506
+    second: enemy 1 spritesheet_7
+  - first:
+      213: 2351403990748009493
+    second: enemy 1 spritesheet_8
+  - first:
+      213: -1275350800955334470
+    second: enemy 1 spritesheet_9
+  - first:
+      213: 1481536551222945223
+    second: enemy 1 spritesheet_10
+  - first:
+      213: 3926911764871228834
+    second: enemy 1 spritesheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: enemy 1 spritesheet_0
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 349
+        width: 386
+        height: 302
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c45d67e8cf0585f0800000000000000
+      internalID: -755180006964112183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy 1 spritesheet_1
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 343
+        width: 386
+        height: 308
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 197d780cb2d05b180800000000000000
+      internalID: -9100352990467336303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy 1 spritesheet_2
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 340
+        width: 386
+        height: 308
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c174086e19372c010800000000000000
+      internalID: 1207654720563332892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy 1 spritesheet_3
+      rect:
+        serializedVersion: 2
+        x: 1215
+        y: 340
+        width: 383
+        height: 308
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18a4383515b89a2f0800000000000000
+      internalID: -961083864057165183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy 1 spritesheet_4
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 340
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a7883a82b640cfb0800000000000000
+      internalID: -4629622684299786336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy 1 spritesheet_5
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 340
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5f6722606d8405a0800000000000000
+      internalID: -6555959712441471139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy 1 spritesheet_6
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 15
+        width: 380
+        height: 311
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6917e402ab23c9760800000000000000
+      internalID: 7465898057260757398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy 1 spritesheet_7
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 21
+        width: 383
+        height: 305
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec66c6b3b0ed85db0800000000000000
+      internalID: -4802844862767667506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy 1 spritesheet_8
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 15
+        width: 386
+        height: 311
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51498f7a87dd1a020800000000000000
+      internalID: 2351403990748009493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy 1 spritesheet_9
+      rect:
+        serializedVersion: 2
+        x: 1215
+        y: 24
+        width: 386
+        height: 302
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab02c01243b0d4ee0800000000000000
+      internalID: -1275350800955334470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy 1 spritesheet_10
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 15
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c5a661d4a97f8410800000000000000
+      internalID: 1481536551222945223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy 1 spritesheet_11
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 15
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ada379c1713f7630800000000000000
+      internalID: 3926911764871228834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      enemy 1 spritesheet_0: -755180006964112183
+      enemy 1 spritesheet_1: -9100352990467336303
+      enemy 1 spritesheet_10: 1481536551222945223
+      enemy 1 spritesheet_11: 3926911764871228834
+      enemy 1 spritesheet_2: 1207654720563332892
+      enemy 1 spritesheet_3: -961083864057165183
+      enemy 1 spritesheet_4: -4629622684299786336
+      enemy 1 spritesheet_5: -6555959712441471139
+      enemy 1 spritesheet_6: 7465898057260757398
+      enemy 1 spritesheet_7: -4802844862767667506
+      enemy 1 spritesheet_8: 2351403990748009493
+      enemy 1 spritesheet_9: -1275350800955334470
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
