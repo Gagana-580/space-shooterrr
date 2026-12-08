@@ -191,6 +191,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3ab8656f6a582346909dc92bbce6e4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
-  speed: 10
+  speed: 6
   direction: {x: 0, y: 1, z: 0}
   lifetime: 3
